@@ -1,0 +1,178 @@
+.container {
+  position: relative;
+  width: 100%;
+  padding: 3rem 2rem;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Background */
+.bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+  z-index: 0;
+}
+
+/* Swooping Curve */
+.curve {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.curve svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Decorative Icons */
+.icons {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.icon {
+  position: absolute;
+  font-size: 2rem;
+}
+
+.stravaIcon {
+  top: 15%;
+  left: 10%;
+  width: 50px;
+  height: 50px;
+  color: var(--strava-orange);
+  background: white;
+  border-radius: 12px;
+  padding: 0.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  animation: float 5s ease-in-out infinite;
+}
+
+.stravaIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.medalIcon {
+  top: 10%;
+  right: 15%;
+  font-size: 2.5rem;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.3));
+  animation: float 4s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.waveIcon {
+  bottom: 20%;
+  right: 20%;
+  font-size: 2rem;
+  color: #ffc234;
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+.sparkle1 {
+  top: 30%;
+  left: 25%;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+  animation: sparkle 3s ease-in-out infinite;
+}
+
+.sparkle2 {
+  bottom: 25%;
+  right: 30%;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.4);
+  animation: sparkle 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+/* Content */
+.content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.branding {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.strava {
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--text-primary);
+}
+
+.yearIn,
+.sport {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+}
+
+.subtitleBadge {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: var(--strava-orange);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 2rem 1rem;
+    min-height: 160px;
+  }
+
+  .yearIn,
+  .sport {
+    font-size: 1.75rem;
+  }
+
+  .icon {
+    display: none;
+  }
+
+  .stravaIcon,
+  .medalIcon {
+    display: block;
+  }
+}
